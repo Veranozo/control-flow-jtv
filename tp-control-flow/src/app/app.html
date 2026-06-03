@@ -1,0 +1,19 @@
+@if (usuarioLogueado) {
+  <p>Bienvenido!</p>
+}@else {
+<p>Hasta Luego!</p>
+}
+<button (click)="botonLog()">
+  {{ usuarioLogueado ? "Cerrar sesion" : "Iniciar Sesion"}}
+</button>
+
+<hr>
+ <button (click)="vaciarLista()">Vaciar lista</button>
+@for (item of productos; track productos.id; let i = $index) { 
+ <p>{{item.nombre}}</p>
+ <p>{{item.precio}}</p>
+} @empty {
+  <p>no hay productos en la lista</p>
+}
+
+<hr>
